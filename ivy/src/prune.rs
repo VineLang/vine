@@ -1,4 +1,4 @@
-use std::collections::{HashMap, HashSet};
+use vine_util::{HashMap, HashSet};
 
 use crate::{
   name::{NameId, Table},

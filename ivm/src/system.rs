@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use vine_util::HashMap;
 
 use ivy::{
   engine::{Rewrite, Rules, common::eta_reduce},

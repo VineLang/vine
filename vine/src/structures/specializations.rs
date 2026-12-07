@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use vine_util::HashMap;
 
 use ivy::name::{Name, NameId};
 use vine_util::{idx::IdxVec, new_idx};

@@ -1,7 +1,5 @@
-use std::{
-  collections::{BTreeSet, HashMap},
-  hash::Hash,
-};
+use vine_util::HashMap;
+use std::{collections::BTreeSet, hash::Hash};
 
 use crate::{
   components::finder::candidates::{CandidateSets, VisSet},

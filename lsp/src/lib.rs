@@ -1,9 +1,10 @@
 use std::{
-  collections::{BTreeMap, HashMap},
+  collections::BTreeMap,
   fs,
   path::{Path, PathBuf},
   sync::Arc,
 };
+use vine_util::HashMap;
 
 use futures::{StreamExt, stream::FuturesUnordered};
 use tokio::{

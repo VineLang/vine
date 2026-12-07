@@ -1,7 +1,5 @@
-use std::{
-  collections::{HashMap, hash_map::Entry},
-  slice,
-};
+use std::slice;
+use vine_util::{HashMap, hash_map::Entry};
 
 use ivm::system::{
   Guide as IvmGuide, construct_f64s, optimizations as ivm_optimizations, replace_ext_fns,
