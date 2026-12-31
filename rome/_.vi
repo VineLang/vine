@@ -90,6 +90,7 @@ pub fn main(&io: &IO) {
             link(x, eraser());
           }
         }),
+        util(fn (((io: IO, ~_io: ~IO), char: N32)) { (io; _io).print_char(char as Char); }),
       ]),
       eraser(),
     ),

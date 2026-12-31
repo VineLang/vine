@@ -556,10 +556,48 @@ prefix rec {
   @rec $rec
 }
 
-
 def true { $~t, _, $t }
 def false { _, $~f, $f }
 prefix not { $~b, $~t, $~f, $b $f $t }
 infix and { $~a, $~b, $a $b false }
 infix or { $~a, $~b, $a true $b }
 
+def io.read_string rec { $~self, &~io,
+  let $~char (io.read_char &io)
+  if_ (num.eq @char '`) (&io)
+  { in (&~io)
+    nil
+  }
+  { in (&~io)
+    ^$char : ^$self! &io
+  }
+}
+
+meta ` { &~state,
+  let $~str (io.read_string / state.io.borrow &state)
+  state.push &state $str
+}
+
+def io.print_char { $~char, &~io,
+  let (_, _, _, $~print, _) library
+  let ($print trigger (.1 &io)) $char
+}
+
+def io.print rec { $~self, $~str, &~io, let _ (
+  if_ $str (&io)
+  { in $~char in $~str in (&~io)
+    io.print_char $char &io
+    ^$self! $str &io
+  }
+  { in (&~io) }
+) }
+
+def io.println { $~str, &~io,
+  io.print $str &io
+  io.print_char newline &io
+}
+
+meta exit { &~state,
+  do ( &state
+  do boot &state
+}

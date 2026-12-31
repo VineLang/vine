@@ -1,0 +1,5 @@
+
+io.println `Hello, world!` io
+
+exit
+
